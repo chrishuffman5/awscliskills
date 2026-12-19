@@ -1,6 +1,6 @@
 # AWS Service Index
 
-Full lookup of all 190 services covered by this skill. Find your service, then read its
+These 190 curated guides include legacy products and grouped services. Check the [current CLI catalog](catalog.md) for active commands, new groups and aliases. Find your service, then read its
 `SKILL.md` for workflows, a command-group index, and per-command flags and output schemas.
 
 | Service | Sub-skill | Scope |
@@ -195,4 +195,3 @@ Full lookup of all 190 services covered by this skill. Find your service, then r
 | WorkMail | [`workmail/SKILL.md`](workmail/SKILL.md) | Organizations, users, groups, resources, mail domains, access control, impersonation, mobile devices, message flow |
 | WorkSpaces | [`workspaces/SKILL.md`](workspaces/SKILL.md) | Virtual desktops, bundles, images, directories, pools, web portals, browser/network/user settings |
 | X-Ray | [`xray/SKILL.md`](xray/SKILL.md) | Traces, service graphs, sampling rules, groups, insights, indexing, encryption |
-

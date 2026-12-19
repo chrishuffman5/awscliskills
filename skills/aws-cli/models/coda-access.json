@@ -1,0 +1,30 @@
+{
+"title": "AWS IAM CODA Access",
+"commands": {
+"issue-grant-context": [{"--access-group-arn":["AccessGroupArn",true],"--capability-grant-arn":["CapabilityGrantArn",true]},"IssueGrantContextOutput"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["Message"],"members":{"Message":"errorMessage"}},
+"AccessGroupArn": {"type":"string","min":1,"max":1011},
+"CapabilityGrantArn": {"type":"string","min":1,"max":1011},
+"ContextAssertion": {"type":"string","min":1,"max":8192,"sensitive":true},
+"ContextProviderArn": {"type":"string","min":1,"max":1011},
+"GrantContext": {"type":"structure","required":["RoleArn","ProvidedContext","ExpiresAt","RequestId"],"members":{"RoleArn":"RoleArn","ProvidedContext":"ProvidedContext","ExpiresAt":"Timestamp","RequestId":"IssueGrantContextRequestId"}},
+"InternalServerException": {"type":"structure","required":["Message"],"members":{"Message":"errorMessage"}},
+"IssueGrantContextInput": {"type":"structure","required":["AccessGroupArn","CapabilityGrantArn"],"members":{"AccessGroupArn":"AccessGroupArn","CapabilityGrantArn":"CapabilityGrantArn"}},
+"IssueGrantContextOutput": {"type":"structure","required":["GrantContext"],"members":{"GrantContext":"GrantContext"}},
+"IssueGrantContextRequestId": {"type":"string","min":1,"max":64},
+"ProvidedContext": {"type":"structure","required":["ProviderArn","ContextAssertion"],"members":{"ProviderArn":"ContextProviderArn","ContextAssertion":"ContextAssertion"}},
+"RoleArn": {"type":"string","min":20,"max":1011},
+"ThrottlingException": {"type":"structure","required":["Message"],"members":{"Message":"errorMessage"}},
+"Timestamp": {"type":"timestamp"},
+"ValidationException": {"type":"structure","required":["Message"],"members":{"Message":"errorMessage"}},
+"errorMessage": {"type":"string"}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": [
+ "New group. List commands for its full surface."
+]
+}

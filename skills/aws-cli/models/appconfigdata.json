@@ -1,0 +1,32 @@
+{
+"title": "AWS AppConfig Data",
+"commands": {
+"get-latest-configuration": [{"--configuration-token":["Token",true],"outfile":["StreamingOutputArgument",true]},"GetLatestConfigurationResponse"],
+"start-configuration-session": [{"--application-identifier":["Identifier",true],"--environment-identifier":["Identifier",true],"--configuration-profile-identifier":["Identifier",true],"--required-minimum-poll-interval-in-seconds":["OptionalPollSeconds",false]},"StartConfigurationSessionResponse"]
+},
+"shapes": {
+"BadRequestDetails": {"type":"structure","union":true,"members":{"InvalidParameters":"InvalidParameterMap"}},
+"BadRequestException": {"type":"structure","members":{"Message":"String","Reason":"BadRequestReason","Details":"BadRequestDetails"}},
+"BadRequestReason": {"type":"string","enum":["InvalidParameters"]},
+"GetLatestConfigurationRequest": {"type":"structure","required":["ConfigurationToken"],"members":{"ConfigurationToken":"Token"}},
+"GetLatestConfigurationResponse": {"type":"structure","members":{"NextPollConfigurationToken":"Token","NextPollIntervalInSeconds":"Integer","ContentType":"String","Configuration":"SensitiveBlob","VersionLabel":"String"}},
+"Identifier": {"type":"string","min":1,"max":128},
+"Integer": {"type":"integer"},
+"InternalServerException": {"type":"structure","members":{"Message":"String"}},
+"InvalidParameterDetail": {"type":"structure","members":{"Problem":"InvalidParameterProblem"}},
+"InvalidParameterMap": {"type":"map","key":"String","value":"InvalidParameterDetail"},
+"InvalidParameterProblem": {"type":"string","enum":["Corrupted","Expired","PollIntervalNotSatisfied"]},
+"OptionalPollSeconds": {"type":"integer","min":15,"max":86400},
+"ResourceNotFoundException": {"type":"structure","members":{"Message":"String","ResourceType":"ResourceType","ReferencedBy":"StringMap"}},
+"ResourceType": {"type":"string","enum":["Application","ConfigurationProfile","Deployment","Environment","Configuration"]},
+"SensitiveBlob": {"type":"blob","sensitive":true},
+"StartConfigurationSessionRequest": {"type":"structure","required":["ApplicationIdentifier","EnvironmentIdentifier","ConfigurationProfileIdentifier"],"members":{"ApplicationIdentifier":"Identifier","EnvironmentIdentifier":"Identifier","ConfigurationProfileIdentifier":"Identifier","RequiredMinimumPollIntervalInSeconds":"OptionalPollSeconds"}},
+"StartConfigurationSessionResponse": {"type":"structure","members":{"InitialConfigurationToken":"Token"}},
+"String": {"type":"string"},
+"StringMap": {"type":"map","key":"String","value":"String"},
+"ThrottlingException": {"type":"structure","members":{"Message":"String"}},
+"Token": {"type":"string"}
+},
+"changes": [],
+"recent": []
+}

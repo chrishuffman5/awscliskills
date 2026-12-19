@@ -1,0 +1,37 @@
+{
+"title": "Startups",
+"commands": {
+"get-spend-summary": [{},"GetSpendSummaryOutput"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"CurrencyAmount": {"type":"string","min":1,"max":64},
+"CurrencyUnit": {"type":"string","enum":["USD"]},
+"GetSpendSummaryOutput": {"type":"structure","required":["currencyUnit","asOfDate","credits","cost","forecast"],"members":{"currencyUnit":"CurrencyUnit","asOfDate":"Iso8601Date","credits":"SpendSummaryCredits","cost":"SpendSummaryCost","forecast":"SpendSummaryForecast"}},
+"Integer": {"type":"integer"},
+"InternalServerException": {"type":"structure","required":["message"],"members":{"message":"String","retryAfterSeconds":"Integer"}},
+"Iso8601Date": {"type":"string","min":10,"max":10},
+"SpendSummaryCost": {"type":"structure","union":true,"members":{"result":"SpendSummaryCostResult","error":"SpendSummaryError"}},
+"SpendSummaryCostBreakdownEntry": {"type":"structure","required":["start","end","services"],"members":{"start":"Iso8601Date","end":"Iso8601Date","services":"SpendSummaryCostBreakdownEntryServicesMap"}},
+"SpendSummaryCostBreakdownEntryServicesMap": {"type":"map","min":1,"max":6,"key":"SpendSummaryServiceName","value":"CurrencyAmount"},
+"SpendSummaryCostResult": {"type":"structure","required":["lastMonth","lastThirtyDayAverage","lastThirtyDayServiceBreakdown","monthToDate","weeklyBreakdown"],"members":{"lastMonth":"CurrencyAmount","lastThirtyDayAverage":"CurrencyAmount","lastThirtyDayServiceBreakdown":"SpendSummaryCostResultLastThirtyDayServiceBreakdownMap","monthToDate":"CurrencyAmount","weeklyBreakdown":"SpendSummaryCostResultWeeklyBreakdownList"}},
+"SpendSummaryCostResultLastThirtyDayServiceBreakdownMap": {"type":"map","min":0,"max":51,"key":"SpendSummaryServiceName","value":"CurrencyAmount"},
+"SpendSummaryCostResultWeeklyBreakdownList": {"type":"list","min":4,"max":4,"member":"SpendSummaryCostBreakdownEntry"},
+"SpendSummaryCredits": {"type":"structure","union":true,"members":{"result":"SpendSummaryCreditsResult","error":"SpendSummaryError"}},
+"SpendSummaryCreditsResult": {"type":"structure","required":["balance"],"members":{"balance":"CurrencyAmount","estimatedExhaustionDate":"Iso8601Date"}},
+"SpendSummaryError": {"type":"structure","required":["code","message"],"members":{"code":"SpendSummaryErrorCode","message":"SpendSummaryErrorMessage"}},
+"SpendSummaryErrorCode": {"type":"string","enum":["ACCESS_DENIED","DATA_UNAVAILABLE","INTERNAL_ERROR","THROTTLED"]},
+"SpendSummaryErrorMessage": {"type":"string","min":1,"max":4096},
+"SpendSummaryForecast": {"type":"structure","union":true,"members":{"result":"SpendSummaryForecastResult","error":"SpendSummaryError"}},
+"SpendSummaryForecastResult": {"type":"structure","required":["currentMonth","nextMonth"],"members":{"currentMonth":"CurrencyAmount","nextMonth":"CurrencyAmount"}},
+"SpendSummaryServiceName": {"type":"string","min":1,"max":256},
+"String": {"type":"string"},
+"ThrottlingException": {"type":"structure","required":["message"],"members":{"message":"String","retryAfterSeconds":"Integer"}}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": [
+ "New group. List commands for its full surface."
+]
+}

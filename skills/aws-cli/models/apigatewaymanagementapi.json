@@ -1,0 +1,24 @@
+{
+"title": "AmazonApiGatewayManagementApi",
+"commands": {
+"delete-connection": [{"--connection-id":["__string",true]},null],
+"get-connection": [{"--connection-id":["__string",true]},"GetConnectionResponse"],
+"post-to-connection": [{"--data":["Data",true],"--connection-id":["__string",true]},null]
+},
+"shapes": {
+"Data": {"type":"blob","max":131072},
+"DeleteConnectionRequest": {"type":"structure","required":["ConnectionId"],"members":{"ConnectionId":"__string"}},
+"ForbiddenException": {"type":"structure","members":{}},
+"GetConnectionRequest": {"type":"structure","required":["ConnectionId"],"members":{"ConnectionId":"__string"}},
+"GetConnectionResponse": {"type":"structure","members":{"ConnectedAt":"__timestampIso8601","Identity":"Identity","LastActiveAt":"__timestampIso8601"}},
+"GoneException": {"type":"structure","members":{}},
+"Identity": {"type":"structure","required":["SourceIp","UserAgent"],"members":{"SourceIp":"__string","UserAgent":"__string"}},
+"PayloadTooLargeException": {"type":"structure","members":{"Message":"__string"}},
+"PostToConnectionRequest": {"type":"structure","required":["ConnectionId","Data"],"members":{"Data":"Data","ConnectionId":"__string"}},
+"LimitExceededException": {"type":"structure","members":{}},
+"__string": {"type":"string"},
+"__timestampIso8601": {"type":"timestamp"}
+},
+"changes": [],
+"recent": []
+}

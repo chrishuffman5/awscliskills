@@ -1,0 +1,20 @@
+{
+"title": "Amazon Kinesis Video WebRTC Storage",
+"commands": {
+"join-storage-session": [{"--channel-arn":["ChannelArn",true]},null],
+"join-storage-session-as-viewer": [{"--channel-arn":["ChannelArn",true],"--client-id":["ClientId",true]},null]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","members":{"message":"String"}},
+"ChannelArn": {"type":"string"},
+"ClientId": {"type":"string","min":1,"max":256},
+"ClientLimitExceededException": {"type":"structure","members":{"message":"String"}},
+"InvalidArgumentException": {"type":"structure","members":{"message":"String"}},
+"JoinStorageSessionAsViewerInput": {"type":"structure","required":["channelArn","clientId"],"members":{"channelArn":"ChannelArn","clientId":"ClientId"}},
+"JoinStorageSessionInput": {"type":"structure","required":["channelArn"],"members":{"channelArn":"ChannelArn"}},
+"ResourceNotFoundException": {"type":"structure","members":{"message":"String"}},
+"String": {"type":"string"}
+},
+"changes": [],
+"recent": []
+}

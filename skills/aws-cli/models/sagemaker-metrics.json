@@ -1,0 +1,39 @@
+{
+"title": "Amazon SageMaker Metrics Service",
+"commands": {
+"batch-get-metrics": [{"--metric-queries":["MetricQueryList",true]},"BatchGetMetricsResponse"],
+"batch-put-metrics": [{"--trial-component-name":["ExperimentEntityName",true],"--metric-data":["RawMetricDataList",true]},"BatchPutMetricsResponse"]
+},
+"shapes": {
+"BatchGetMetricsRequest": {"type":"structure","required":["MetricQueries"],"members":{"MetricQueries":"MetricQueryList"}},
+"BatchGetMetricsResponse": {"type":"structure","members":{"MetricQueryResults":"MetricQueryResultList"}},
+"BatchPutMetricsError": {"type":"structure","members":{"Code":"PutMetricsErrorCode","MetricIndex":"Integer"}},
+"BatchPutMetricsErrorList": {"type":"list","min":1,"max":10,"member":"BatchPutMetricsError"},
+"BatchPutMetricsRequest": {"type":"structure","required":["TrialComponentName","MetricData"],"members":{"TrialComponentName":"ExperimentEntityName","MetricData":"RawMetricDataList"}},
+"BatchPutMetricsResponse": {"type":"structure","members":{"Errors":"BatchPutMetricsErrorList"}},
+"Double": {"type":"double"},
+"ExperimentEntityName": {"type":"string","min":1,"max":120},
+"Integer": {"type":"integer"},
+"Long": {"type":"long"},
+"Message": {"type":"string","max":2048},
+"MetricName": {"type":"string","min":1,"max":255},
+"MetricQuery": {"type":"structure","required":["MetricName","ResourceArn","MetricStat","Period","XAxisType"],"members":{"MetricName":"MetricName","ResourceArn":"SageMakerResourceArn","MetricStat":"MetricStatistic","Period":"Period","XAxisType":"XAxisType","Start":"Long","End":"Long"}},
+"MetricQueryList": {"type":"list","min":1,"max":100,"member":"MetricQuery"},
+"MetricQueryResult": {"type":"structure","required":["Status","XAxisValues","MetricValues"],"members":{"Status":"MetricQueryResultStatus","Message":"Message","XAxisValues":"XAxisValues","MetricValues":"MetricValues"}},
+"MetricQueryResultList": {"type":"list","min":1,"max":100,"member":"MetricQueryResult"},
+"MetricQueryResultStatus": {"type":"string","enum":["Complete","Truncated","InternalError","ValidationError"]},
+"MetricStatistic": {"type":"string","enum":["Min","Max","Avg","Count","StdDev","Last"]},
+"MetricValues": {"type":"list","member":"Double"},
+"Period": {"type":"string","enum":["OneMinute","FiveMinute","OneHour","IterationNumber"]},
+"PutMetricsErrorCode": {"type":"string","enum":["METRIC_LIMIT_EXCEEDED","INTERNAL_ERROR","VALIDATION_ERROR","CONFLICT_ERROR"]},
+"RawMetricData": {"type":"structure","required":["MetricName","Timestamp","Value"],"members":{"MetricName":"MetricName","Timestamp":"Timestamp","Step":"Step","Value":"Double"}},
+"RawMetricDataList": {"type":"list","min":1,"max":10,"member":"RawMetricData"},
+"SageMakerResourceArn": {"type":"string","max":2048},
+"Step": {"type":"integer","min":0},
+"Timestamp": {"type":"timestamp"},
+"XAxisType": {"type":"string","enum":["IterationNumber","Timestamp"]},
+"XAxisValues": {"type":"list","member":"Long"}
+},
+"changes": [],
+"recent": []
+}

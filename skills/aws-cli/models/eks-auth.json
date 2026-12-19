@@ -1,0 +1,33 @@
+{
+"title": "Amazon EKS Auth",
+"commands": {
+"assume-role-for-pod-identity": [{"--cluster-name":["ClusterName",true],"--token":["JwtToken",true],"--eks-node-name":["String",false],"--instance-id":["String",false],"--zone":["String",false]},"AssumeRoleForPodIdentityResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","members":{"message":"String"}},
+"AssumeRoleForPodIdentityRequest": {"type":"structure","required":["clusterName","token"],"members":{"clusterName":"ClusterName","token":"JwtToken","eksNodeName":"String","instanceId":"String","zone":"String"}},
+"AssumeRoleForPodIdentityResponse": {"type":"structure","required":["subject","audience","podIdentityAssociation","assumedRoleUser","credentials"],"members":{"subject":"Subject","audience":"String","podIdentityAssociation":"PodIdentityAssociation","assumedRoleUser":"AssumedRoleUser","credentials":"Credentials","workloadIdentityProviderArn":"String"}},
+"AssumedRoleUser": {"type":"structure","required":["arn","assumeRoleId"],"members":{"arn":"String","assumeRoleId":"String"}},
+"ClusterName": {"type":"string","min":1,"max":100},
+"Credentials": {"type":"structure","required":["sessionToken","secretAccessKey","accessKeyId","expiration"],"sensitive":true,"members":{"sessionToken":"String","secretAccessKey":"String","accessKeyId":"String","expiration":"Timestamp"}},
+"ExpiredTokenException": {"type":"structure","members":{"message":"String"}},
+"InternalServerException": {"type":"structure","members":{"message":"String"}},
+"InvalidParameterException": {"type":"structure","members":{"message":"String"}},
+"InvalidRequestException": {"type":"structure","members":{"message":"String"}},
+"InvalidTokenException": {"type":"structure","members":{"message":"String"}},
+"JwtToken": {"type":"string","min":1,"sensitive":true},
+"PodIdentityAssociation": {"type":"structure","required":["associationArn","associationId"],"members":{"associationArn":"String","associationId":"String"}},
+"ResourceNotFoundException": {"type":"structure","members":{"message":"String"}},
+"ServiceUnavailableException": {"type":"structure","members":{"message":"String"}},
+"String": {"type":"string"},
+"Subject": {"type":"structure","required":["namespace","serviceAccount"],"members":{"namespace":"String","serviceAccount":"String"}},
+"ThrottlingException": {"type":"structure","members":{"message":"String"}},
+"Timestamp": {"type":"timestamp"}
+},
+"changes": [
+ "assume-role-for-pod-identity +--eks-node-name +--instance-id +--zone",
+ "shape AssumeRoleForPodIdentityRequest +eksNodeName +instanceId +zone",
+ "shape AssumeRoleForPodIdentityResponse +workloadIdentityProviderArn"
+],
+"recent": []
+}

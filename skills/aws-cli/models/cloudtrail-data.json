@@ -1,0 +1,30 @@
+{
+"title": "AWS CloudTrail Data Service",
+"commands": {
+"put-audit-events": [{"--audit-events":["AuditEvents",true],"--channel-arn":["ChannelArn",true],"--external-id":["ExternalId",false]},"PutAuditEventsResponse"]
+},
+"shapes": {
+"AuditEvent": {"type":"structure","required":["eventData","id"],"members":{"eventData":"String","eventDataChecksum":"String","id":"Uuid"}},
+"AuditEventResultEntries": {"type":"list","min":0,"max":100,"member":"AuditEventResultEntry"},
+"AuditEventResultEntry": {"type":"structure","required":["eventID","id"],"members":{"eventID":"Uuid","id":"Uuid"}},
+"AuditEvents": {"type":"list","min":1,"max":100,"member":"AuditEvent"},
+"ChannelArn": {"type":"string"},
+"ChannelInsufficientPermission": {"type":"structure","members":{"message":"String"}},
+"ChannelNotFound": {"type":"structure","members":{"message":"String"}},
+"ChannelUnsupportedSchema": {"type":"structure","members":{"message":"String"}},
+"DuplicatedAuditEventId": {"type":"structure","members":{"message":"String"}},
+"ErrorCode": {"type":"string","min":1,"max":128},
+"ErrorMessage": {"type":"string","min":1,"max":1024},
+"ExternalId": {"type":"string","min":2,"max":1224},
+"InvalidChannelARN": {"type":"structure","members":{"message":"String"}},
+"PutAuditEventsRequest": {"type":"structure","required":["auditEvents","channelArn"],"members":{"auditEvents":"AuditEvents","channelArn":"ChannelArn","externalId":"ExternalId"}},
+"PutAuditEventsResponse": {"type":"structure","required":["failed","successful"],"members":{"failed":"ResultErrorEntries","successful":"AuditEventResultEntries"}},
+"ResultErrorEntries": {"type":"list","min":0,"max":100,"member":"ResultErrorEntry"},
+"ResultErrorEntry": {"type":"structure","required":["errorCode","errorMessage","id"],"members":{"errorCode":"ErrorCode","errorMessage":"ErrorMessage","id":"Uuid"}},
+"String": {"type":"string"},
+"UnsupportedOperationException": {"type":"structure","members":{"message":"String"}},
+"Uuid": {"type":"string","min":1,"max":128}
+},
+"changes": [],
+"recent": []
+}

@@ -1,0 +1,26 @@
+{
+"title": "AWS Signer Data Plane",
+"commands": {
+"get-revocation-status": [{"--signature-timestamp":["Timestamp",true],"--platform-id":["PlatformId",true],"--profile-version-arn":["Arn",true],"--job-arn":["Arn",true],"--certificate-hashes":["CertificateHashes",true]},"GetRevocationStatusResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","members":{"message":"String","code":"String"}},
+"Arn": {"type":"string","min":20,"max":2048},
+"CertificateHash": {"type":"string","min":1,"max":2048},
+"CertificateHashes": {"type":"list","member":"CertificateHash"},
+"GetRevocationStatusRequest": {"type":"structure","required":["signatureTimestamp","platformId","profileVersionArn","jobArn","certificateHashes"],"members":{"signatureTimestamp":"Timestamp","platformId":"PlatformId","profileVersionArn":"Arn","jobArn":"Arn","certificateHashes":"CertificateHashes"}},
+"GetRevocationStatusResponse": {"type":"structure","members":{"revokedEntities":"RevokedEntities"}},
+"InternalServiceErrorException": {"type":"structure","members":{"message":"String","code":"String"}},
+"PlatformId": {"type":"string"},
+"RevokedEntities": {"type":"list","member":"RevokedEntity"},
+"RevokedEntity": {"type":"string","min":1,"max":2048},
+"String": {"type":"string"},
+"Timestamp": {"type":"timestamp"},
+"TooManyRequestsException": {"type":"structure","members":{"message":"String","code":"String"}},
+"ValidationException": {"type":"structure","members":{"message":"String","code":"String"}}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}

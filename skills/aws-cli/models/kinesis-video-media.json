@@ -1,0 +1,28 @@
+{
+"title": "Amazon Kinesis Video Streams Media",
+"commands": {
+"get-media": [{"--stream-name":["StreamName",false],"--stream-arn":["ResourceARN",false],"--start-selector":["StartSelector",true],"outfile":["StreamingOutputArgument",true]},"GetMediaOutput"]
+},
+"shapes": {
+"ClientLimitExceededException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"ConnectionLimitExceededException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"ContentType": {"type":"string","min":1,"max":128},
+"ContinuationToken": {"type":"string","min":1,"max":128},
+"ErrorMessage": {"type":"string"},
+"FragmentNumberString": {"type":"string","min":1,"max":128},
+"GetMediaInput": {"type":"structure","required":["StartSelector"],"members":{"StreamName":"StreamName","StreamARN":"ResourceARN","StartSelector":"StartSelector"}},
+"GetMediaOutput": {"type":"structure","members":{"ContentType":"ContentType","Payload":"Payload"}},
+"InvalidArgumentException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"InvalidEndpointException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"NotAuthorizedException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"Payload": {"type":"blob","streaming":true},
+"ResourceARN": {"type":"string","min":1,"max":1024},
+"ResourceNotFoundException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"StartSelector": {"type":"structure","required":["StartSelectorType"],"members":{"StartSelectorType":"StartSelectorType","AfterFragmentNumber":"FragmentNumberString","StartTimestamp":"Timestamp","ContinuationToken":"ContinuationToken"}},
+"StartSelectorType": {"type":"string","enum":["FRAGMENT_NUMBER","SERVER_TIMESTAMP","PRODUCER_TIMESTAMP","NOW","EARLIEST","CONTINUATION_TOKEN"]},
+"StreamName": {"type":"string","min":1,"max":256},
+"Timestamp": {"type":"timestamp"}
+},
+"changes": [],
+"recent": []
+}

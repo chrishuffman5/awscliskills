@@ -1,0 +1,35 @@
+{
+"title": "Amazon Forecast Query Service",
+"commands": {
+"query-forecast": [{"--forecast-arn":["Arn",true],"--start-date":["DateTime",false],"--end-date":["DateTime",false],"--filters":["Filters",true],"--next-token":["NextToken",false]},"QueryForecastResponse"],
+"query-what-if-forecast": [{"--what-if-forecast-arn":["LongArn",true],"--start-date":["DateTime",false],"--end-date":["DateTime",false],"--filters":["Filters",true],"--next-token":["NextToken",false]},"QueryWhatIfForecastResponse"]
+},
+"shapes": {
+"Arn": {"type":"string","max":256},
+"AttributeName": {"type":"string","max":256},
+"AttributeValue": {"type":"string","max":256},
+"DataPoint": {"type":"structure","members":{"Timestamp":"Timestamp","Value":"Double"}},
+"DateTime": {"type":"string"},
+"Double": {"type":"double"},
+"ErrorMessage": {"type":"string"},
+"Filters": {"type":"map","min":1,"max":50,"key":"AttributeName","value":"AttributeValue"},
+"Forecast": {"type":"structure","members":{"Predictions":"Predictions"}},
+"InvalidInputException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"InvalidNextTokenException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"LimitExceededException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"LongArn": {"type":"string","max":300},
+"NextToken": {"type":"string","min":1,"max":3000},
+"Predictions": {"type":"map","key":"Statistic","value":"TimeSeries"},
+"QueryForecastRequest": {"type":"structure","required":["ForecastArn","Filters"],"members":{"ForecastArn":"Arn","StartDate":"DateTime","EndDate":"DateTime","Filters":"Filters","NextToken":"NextToken"}},
+"QueryForecastResponse": {"type":"structure","members":{"Forecast":"Forecast"}},
+"QueryWhatIfForecastRequest": {"type":"structure","required":["WhatIfForecastArn","Filters"],"members":{"WhatIfForecastArn":"LongArn","StartDate":"DateTime","EndDate":"DateTime","Filters":"Filters","NextToken":"NextToken"}},
+"QueryWhatIfForecastResponse": {"type":"structure","members":{"Forecast":"Forecast"}},
+"ResourceInUseException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"ResourceNotFoundException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"Statistic": {"type":"string","max":4},
+"TimeSeries": {"type":"list","member":"DataPoint"},
+"Timestamp": {"type":"string"}
+},
+"changes": [],
+"recent": []
+}

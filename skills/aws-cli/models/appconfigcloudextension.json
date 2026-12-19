@@ -1,0 +1,62 @@
+{
+"title": "AWS AppConfig Cloud Extension",
+"commands": {
+"get-configuration": [{"--application":["Identifier",true],"--environment":["Identifier",true],"--configuration":["ConfigurationIdentifier",true]},"GetConfigurationResponse"],
+"get-flag": [{"--application":["Identifier",true],"--environment":["Identifier",true],"--configuration":["ConfigurationIdentifier",true],"--flag":["FlagKey",true],"--context":["RequestContext",false]},"GetFlagResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message","reason"],"members":{"message":"String","reason":"AccessDeniedReason"}},
+"AccessDeniedReason": {"type":"string","enum":["MISSING_AUTHENTICATION","SIGNATURE_EXPIRED","UNKNOWN_ACCESS_KEY","IAM_CREDENTIAL_USED","SIGNATURE_MISMATCH","ACCESS_DENIED_BY_REMOTE"]},
+"AllowedValues": {"type":"list","member":"String"},
+"BadGatewayException": {"type":"structure","required":["message","reason"],"members":{"message":"String","reason":"BadGatewayReason","extension":"String","version":"String"}},
+"BadGatewayReason": {"type":"string","enum":["PROFILE_NOT_FOUND","PROFILE_ACCESS_DENIED","PROFILE_RETRIEVAL_THROTTLED","PROFILE_RETRIEVAL_FAILED","PROFILE_UNREADABLE","EXTENSION_INVALID_RESPONSE","EXTENSION_CRASHED","EXTENSION_INITIALIZE_FAILED","EXTENSION_UNREADABLE","EXTENSION_LOAD_FAILED","REMOTE_UNREACHABLE"]},
+"Boolean": {"type":"boolean"},
+"ConfigurationContent": {"type":"blob"},
+"ConfigurationIdentifier": {"type":"string","min":1,"max":128},
+"Constraint": {"type":"structure","union":true,"members":{"required":"Boolean","type":"TypeConstraint","length":"LengthConstraint","range":"RangeConstraint","pattern":"PatternConstraint","enum":"EnumConstraint","union":"Boolean"}},
+"Double": {"type":"double"},
+"EnumConstraint": {"type":"structure","required":["allowed"],"members":{"allowed":"AllowedValues"}},
+"FieldConstraint": {"type":"structure","required":["field","constraint"],"members":{"field":"String","value":"String","constraint":"Constraint"}},
+"FlagAttributeKey": {"type":"string","min":1,"max":64},
+"FlagAttributeNumberList": {"type":"list","member":"Double"},
+"FlagAttributeStringList": {"type":"list","member":"String"},
+"FlagAttributeValue": {"type":"structure","union":true,"members":{"string":"String","number":"Double","boolean":"Boolean","stringList":"FlagAttributeStringList","numberList":"FlagAttributeNumberList"}},
+"FlagAttributes": {"type":"map","key":"FlagAttributeKey","value":"FlagAttributeValue"},
+"FlagKey": {"type":"string","min":1,"max":64},
+"GetConfigurationRequest": {"type":"structure","required":["application","environment","configuration"],"members":{"application":"Identifier","environment":"Identifier","configuration":"ConfigurationIdentifier"}},
+"GetConfigurationResponse": {"type":"structure","required":["content","contentType","revision"],"members":{"content":"ConfigurationContent","contentType":"String","revision":"String","versionLabel":"String"}},
+"GetFlagRequest": {"type":"structure","required":["application","environment","configuration","flag"],"members":{"application":"Identifier","environment":"Identifier","configuration":"ConfigurationIdentifier","flag":"FlagKey","context":"RequestContext"}},
+"GetFlagResponse": {"type":"structure","required":["enabled"],"members":{"enabled":"Boolean","variant":"String","attributes":"FlagAttributes"}},
+"Identifier": {"type":"string","min":1,"max":64},
+"Integer": {"type":"integer"},
+"InternalServerException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"LengthConstraint": {"type":"structure","required":["tested"],"members":{"min":"Long","max":"Long","tested":"Long"}},
+"Long": {"type":"long"},
+"LoopDetectedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"PatternConstraint": {"type":"structure","required":["pattern"],"members":{"pattern":"String"}},
+"RangeConstraint": {"type":"structure","members":{"min":"Double","max":"Double"}},
+"RequestContext": {"type":"map","min":0,"max":100,"key":"RequestContextKey","value":"RequestContextValue"},
+"RequestContextKey": {"type":"string","min":0,"max":1024},
+"RequestContextValue": {"type":"string","min":0,"max":1024},
+"RequestEntityTooLargeException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"SemanticError": {"type":"structure","required":["problem"],"members":{"problem":"String","item":"String","value":"String"}},
+"ServiceUnavailableException": {"type":"structure","required":["message","reason"],"members":{"message":"String","reason":"ServiceUnavailableReason","extension":"String"}},
+"ServiceUnavailableReason": {"type":"string","enum":["PROFILE_LOADING","EXTENSION_LOADING","EXTENSION_REMOVED","EXTENSION_RELOADED","EXTENSION_EXITED","RUNTIME_SHUTTING_DOWN","SECRET_KEY_UNAVAILABLE"]},
+"String": {"type":"string"},
+"ThrottlingException": {"type":"structure","required":["message","reason","extension"],"members":{"message":"String","reason":"ThrottlingReason","retryAfterSeconds":"Integer","extension":"String"}},
+"ThrottlingReason": {"type":"string","enum":["THROTTLED_BY_RUNTIME","THROTTLED_BY_REMOTE"]},
+"TypeConstraint": {"type":"structure","required":["expected"],"members":{"expected":"String"}},
+"UpgradeRequiredException": {"type":"structure","required":["message","reason","extension","version"],"members":{"message":"String","reason":"UpgradeRequiredReason","extension":"String","version":"String"}},
+"UpgradeRequiredReason": {"type":"string","enum":["EXTENSION_REQUIRES_RUNTIME_UPGRADE","AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE"]},
+"ValidationError": {"type":"structure","union":true,"members":{"fieldConstraint":"FieldConstraint","semanticError":"SemanticError"}},
+"ValidationErrors": {"type":"list","member":"ValidationError"},
+"ValidationException": {"type":"structure","required":["message","reason"],"members":{"message":"String","reason":"ValidationExceptionReason","errors":"ValidationErrors"}},
+"ValidationExceptionReason": {"type":"string","enum":["FIELD_VALIDATION_FAILED","CANNOT_PARSE","UNKNOWN_OPERATION"]}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": [
+ "New group. List commands for its full surface."
+]
+}

@@ -1,65 +1,32 @@
 ---
 name: aws-cli
 description: >-
-  AWS CLI v2 command reference for 190 AWS services. Covers CLI conventions
-  (output formats, --query, pagination, waiters) and routes to per-service
-  sub-skills with complete flags, types, defaults, and JSON output schemas.
-  Use for any AWS resource management via the CLI.
+  Use AWS CLI v2 to discover, create, inspect, modify, troubleshoot, and delete
+  AWS resources. Look up commands, required options, nested input and output
+  fields, waiters, and recent changes across services.
 ---
 
-# AWS CLI v2 Reference
+# AWS CLI v2 reference
 
-Complete AWS CLI v2 command reference covering 190 services. Each service is a self-contained
-sub-skill in its own folder, named after its `aws` CLI command. This top-level skill gives you the
-CLI conventions plus a routing protocol — read only the one service you need, not the whole catalog.
+1. Resolve the exact command group in the [2.44.5 catalog](catalog.md). For a known
+   group, go directly to `python scripts/lookup.py GROUP --find RESOURCE` from this
+   skill directory. Run it again with the operation name for flags and nested types.
+   The helper reads bundled data offline. Without Python, search `models/GROUP.json`.
+2. Use [service-index.md](service-index.md) for the 190 curated guides. Read the
+   relevant guide and command file when available. A guide may combine multiple
+   groups or document an older service. Prefer the catalog for current spellings
+   and the installed CLI's help for what can run locally. For example, CodeDeploy
+   uses `deploy`, EventBridge uses `events`, MSK uses `kafka`, Lex V2 uses
+   `lexv2-models` and `lexv2-runtime`, and S3 has both `s3` and `s3api`.
+3. Follow [resource lifecycle and validation](lifecycle.md) for changes, including
+   dependencies, asynchronous completion, replacement semantics and cleanup.
+   Check `aws --version` and `aws GROUP OPERATION help` before relying on new flags.
+   If the client predates a feature, describe the version gap and upgrade path.
+   Check regional availability and preview enrollment independently.
 
-## Routing — find the right service
-
-Each service lives at `<aws-command>/SKILL.md`, where `<aws-command>` is the AWS CLI service name.
-**If you already know the service, read its `SKILL.md` directly — do not load the full index.**
-
-- `aws s3 …`        → [`s3/SKILL.md`](s3/SKILL.md)
-- `aws ec2 …`       → [`ec2/SKILL.md`](ec2/SKILL.md)
-- `aws dynamodb …`  → [`dynamodb/SKILL.md`](dynamodb/SKILL.md)
-- `aws lambda …`    → [`lambda/SKILL.md`](lambda/SKILL.md)
-- `aws iam …`       → [`iam/SKILL.md`](iam/SKILL.md)
-
-Each service's `SKILL.md` has an overview, common workflows, and a command-group index. The
-command-group files alongside it (e.g. `instances.md`, `vpc.md`) hold the full per-command flags,
-types, defaults, and JSON output schemas.
-
-**If you don't know the CLI name** (e.g. "which service gives me a CDN?", or you only know the
-marketing name), read [`service-index.md`](service-index.md) — the full table of all 190 services
-with friendly names, sub-skill paths, and scope.
-
-### Non-obvious name → folder mappings
-
-The folder is the `aws` command name, which sometimes differs from the marketing name:
-
-| Service (marketing) | Folder / `aws` command |
-|---|---|
-| Cloud Map | `servicediscovery` |
-| AWS Config | `configservice` |
-| Private CA (ACM PCA) | `acm-pca` |
-| Managed Grafana | `grafana` |
-| Managed Prometheus | `amp` |
-| Chime SDK | `chime` |
-| ELB Classic | `elb` (ALB/NLB → `elbv2`) |
-| Application Discovery | `discovery` |
-| Cost Explorer | `ce` (Cost & Usage Report → `cur`) |
-| CloudHSM | `cloudhsmv2` |
-| SES v2 | `sesv2` |
-| Lex v2 | `lex` |
-| Resource Explorer | `resource-explorer-2` |
-| Snow Family | `snowball` |
-| Step Functions | `stepfunctions` |
-| Systems Manager | `ssm` |
-| EC2 Image Builder | `imagebuilder` |
-
-For anything not listed, the folder matches the `aws <service>` subcommand. See
-[`service-index.md`](service-index.md) for the complete list.
-
-**REQUIRED:** Read the target service's `SKILL.md` before constructing commands for it.
+For recent changes use `--recent` (since 2.42.0) or `--changes` (since 2.32.34).
+See [Athena DuckDB](athena/duckdb.md), [AWS Context](lifecycle.md#aws-context-example),
+[Logs, OpenSearch, RDS and Lambda](recent-g-r.md), and [S3 and VPC Lattice](recent-s-z.md).
 
 ## General CLI Conventions
 

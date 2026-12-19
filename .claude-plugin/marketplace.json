@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "aws-cli",
-      "description": "AWS CLI v2 command reference for 190 AWS services — per-service sub-skills with complete flags, types, defaults, and JSON output schemas, behind a lean router that loads only the service you need.",
-      "version": "1.0.0",
+      "description": "AWS CLI v2 resource workflows, offline command and parameter lookup, and service changes through 2.44.5.",
+      "version": "1.1.0",
       "source": {
         "source": "url",
         "url": "https://github.com/chrishuffman5/awscliskills.git"

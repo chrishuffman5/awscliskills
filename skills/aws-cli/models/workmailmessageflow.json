@@ -1,0 +1,27 @@
+{
+"title": "Amazon WorkMail Message Flow",
+"commands": {
+"get-raw-message-content": [{"--message-id":["messageIdType",true],"outfile":["StreamingOutputArgument",true]},"GetRawMessageContentResponse"],
+"put-raw-message-content": [{"--message-id":["messageIdType",true],"--content":["RawMessageContent",true]},"PutRawMessageContentResponse"]
+},
+"shapes": {
+"GetRawMessageContentRequest": {"type":"structure","required":["messageId"],"members":{"messageId":"messageIdType"}},
+"GetRawMessageContentResponse": {"type":"structure","required":["messageContent"],"members":{"messageContent":"messageContentBlob"}},
+"InvalidContentLocation": {"type":"structure","members":{"message":"errorMessage"}},
+"MessageFrozen": {"type":"structure","members":{"message":"errorMessage"}},
+"MessageRejected": {"type":"structure","members":{"message":"errorMessage"}},
+"PutRawMessageContentRequest": {"type":"structure","required":["messageId","content"],"members":{"messageId":"messageIdType","content":"RawMessageContent"}},
+"PutRawMessageContentResponse": {"type":"structure","members":{}},
+"RawMessageContent": {"type":"structure","required":["s3Reference"],"members":{"s3Reference":"S3Reference"}},
+"ResourceNotFoundException": {"type":"structure","members":{"message":"errorMessage"}},
+"S3Reference": {"type":"structure","required":["bucket","key"],"members":{"bucket":"s3BucketIdType","key":"s3KeyIdType","objectVersion":"s3VersionType"}},
+"errorMessage": {"type":"string"},
+"messageContentBlob": {"type":"blob","streaming":true},
+"messageIdType": {"type":"string","min":1,"max":120},
+"s3BucketIdType": {"type":"string","min":3,"max":63},
+"s3KeyIdType": {"type":"string","min":1,"max":1024},
+"s3VersionType": {"type":"string","min":1,"max":1024}
+},
+"changes": [],
+"recent": []
+}

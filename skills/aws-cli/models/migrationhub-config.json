@@ -1,0 +1,40 @@
+{
+"title": "AWS Migration Hub Config",
+"commands": {
+"create-home-region-control": [{"--home-region":["HomeRegion",true],"--target":["Target",true],"--dry-run":["DryRun",false],"--no-dry-run":["DryRun",false]},"CreateHomeRegionControlResult"],
+"delete-home-region-control": [{"--control-id":["ControlId",true]},"DeleteHomeRegionControlResult"],
+"describe-home-region-controls": [{"--control-id":["ControlId",false],"--home-region":["HomeRegion",false],"--target":["Target",false],"--max-results":["DescribeHomeRegionControlsMaxResults",false],"--next-token":["Token",false]},"DescribeHomeRegionControlsResult"],
+"get-home-region": [{},"GetHomeRegionResult"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"ControlId": {"type":"string","min":1,"max":50},
+"CreateHomeRegionControlRequest": {"type":"structure","required":["HomeRegion","Target"],"members":{"HomeRegion":"HomeRegion","Target":"Target","DryRun":"DryRun"}},
+"CreateHomeRegionControlResult": {"type":"structure","members":{"HomeRegionControl":"HomeRegionControl"}},
+"DeleteHomeRegionControlRequest": {"type":"structure","required":["ControlId"],"members":{"ControlId":"ControlId"}},
+"DeleteHomeRegionControlResult": {"type":"structure","members":{}},
+"DescribeHomeRegionControlsMaxResults": {"type":"integer","min":1,"max":100},
+"DescribeHomeRegionControlsRequest": {"type":"structure","members":{"ControlId":"ControlId","HomeRegion":"HomeRegion","Target":"Target","MaxResults":"DescribeHomeRegionControlsMaxResults","NextToken":"Token"}},
+"DescribeHomeRegionControlsResult": {"type":"structure","members":{"HomeRegionControls":"HomeRegionControls","NextToken":"Token"}},
+"DryRun": {"type":"boolean"},
+"DryRunOperation": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"ErrorMessage": {"type":"string"},
+"GetHomeRegionRequest": {"type":"structure","members":{}},
+"GetHomeRegionResult": {"type":"structure","members":{"HomeRegion":"HomeRegion"}},
+"HomeRegion": {"type":"string","min":1,"max":50},
+"HomeRegionControl": {"type":"structure","members":{"ControlId":"ControlId","HomeRegion":"HomeRegion","Target":"Target","RequestedTime":"RequestedTime"}},
+"HomeRegionControls": {"type":"list","max":100,"member":"HomeRegionControl"},
+"InternalServerError": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"InvalidInputException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"RequestedTime": {"type":"timestamp"},
+"RetryAfterSeconds": {"type":"integer"},
+"ServiceUnavailableException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"Target": {"type":"structure","required":["Type"],"members":{"Type":"TargetType","Id":"TargetId"}},
+"TargetId": {"type":"string","min":12,"max":12},
+"TargetType": {"type":"string","enum":["ACCOUNT"]},
+"ThrottlingException": {"type":"structure","required":["Message"],"members":{"Message":"ErrorMessage","RetryAfterSeconds":"RetryAfterSeconds"}},
+"Token": {"type":"string","min":0,"max":2048}
+},
+"changes": [],
+"recent": []
+}

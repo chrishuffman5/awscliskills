@@ -1,0 +1,44 @@
+{
+"title": "AWS Single Sign-On",
+"commands": {
+"get-role-credentials": [{"--role-name":["RoleNameType",true],"--account-id":["AccountIdType",true],"--access-token":["AccessTokenType",true]},"GetRoleCredentialsResponse"],
+"list-account-roles": [{"--access-token":["AccessTokenType",true],"--account-id":["AccountIdType",true],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"ListAccountRolesResponse"],
+"list-accounts": [{"--access-token":["AccessTokenType",true],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"ListAccountsResponse"],
+"logout": [{},null],
+"login": [{"--no-browser":["InputShape",false],"--use-device-code":["InputShape",false],"--redirect-port":["InputShape",false],"--sso-session":["InputShape",false]},null]
+},
+"shapes": {
+"AccessKeyType": {"type":"string"},
+"AccessTokenType": {"type":"string","sensitive":true},
+"AccountIdType": {"type":"string"},
+"AccountInfo": {"type":"structure","members":{"accountId":"AccountIdType","accountName":"AccountNameType","emailAddress":"EmailAddressType"}},
+"AccountListType": {"type":"list","member":"AccountInfo"},
+"AccountNameType": {"type":"string"},
+"EmailAddressType": {"type":"string","min":1,"max":254},
+"ErrorDescription": {"type":"string"},
+"ExpirationTimestampType": {"type":"long"},
+"GetRoleCredentialsRequest": {"type":"structure","required":["roleName","accountId","accessToken"],"members":{"roleName":"RoleNameType","accountId":"AccountIdType","accessToken":"AccessTokenType"}},
+"GetRoleCredentialsResponse": {"type":"structure","members":{"roleCredentials":"RoleCredentials"}},
+"InvalidRequestException": {"type":"structure","members":{"message":"ErrorDescription"}},
+"ListAccountRolesRequest": {"type":"structure","required":["accessToken","accountId"],"members":{"nextToken":"NextTokenType","maxResults":"MaxResultType","accessToken":"AccessTokenType","accountId":"AccountIdType"}},
+"ListAccountRolesResponse": {"type":"structure","members":{"nextToken":"NextTokenType","roleList":"RoleListType"}},
+"ListAccountsRequest": {"type":"structure","required":["accessToken"],"members":{"nextToken":"NextTokenType","maxResults":"MaxResultType","accessToken":"AccessTokenType"}},
+"ListAccountsResponse": {"type":"structure","members":{"nextToken":"NextTokenType","accountList":"AccountListType"}},
+"LogoutRequest": {"type":"structure","required":["accessToken"],"members":{"accessToken":"AccessTokenType"}},
+"MaxResultType": {"type":"integer","min":1,"max":100},
+"NextTokenType": {"type":"string"},
+"ResourceNotFoundException": {"type":"structure","members":{"message":"ErrorDescription"}},
+"RoleCredentials": {"type":"structure","members":{"accessKeyId":"AccessKeyType","secretAccessKey":"SecretAccessKeyType","sessionToken":"SessionTokenType","expiration":"ExpirationTimestampType"}},
+"RoleInfo": {"type":"structure","members":{"roleName":"RoleNameType","accountId":"AccountIdType"}},
+"RoleListType": {"type":"list","member":"RoleInfo"},
+"RoleNameType": {"type":"string"},
+"SecretAccessKeyType": {"type":"string","sensitive":true},
+"SessionTokenType": {"type":"string","sensitive":true},
+"TooManyRequestsException": {"type":"structure","members":{"message":"ErrorDescription"}},
+"UnauthorizedException": {"type":"structure","members":{"message":"ErrorDescription"}}
+},
+"changes": [
+ "login +--redirect-port"
+],
+"recent": []
+}

@@ -1,0 +1,34 @@
+{
+"title": "Account Access Runtime",
+"commands": {
+"get-role-credentials": [{"--tenant-id":["TenantId",true],"--role-arn":["String",true],"--access-type":["AccessType",true],"--session-name":["SessionName",false],"--session-duration":["Integer",false]},"GetRoleCredentialsResponse"],
+"list-roles": [{"--tenant-id":["TenantId",true],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"ListRolesResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"AccessDetails": {"type":"structure","required":["accountId","roleArn"],"members":{"accountId":"Account","accountName":"String","roleArn":"String"}},
+"AccessDetailsList": {"type":"list","member":"AccessDetails"},
+"AccessType": {"type":"string","enum":["PROGRAMMATIC_ACCESS"]},
+"Account": {"type":"string"},
+"CredentialsDetails": {"type":"structure","union":true,"sensitive":true,"members":{"programmaticAccess":"ProgrammaticAccessDetails"}},
+"GetRoleCredentialsRequest": {"type":"structure","required":["tenantId","roleArn","accessType"],"members":{"tenantId":"TenantId","roleArn":"String","accessType":"AccessType","sessionName":"SessionName","sessionDuration":"Integer"}},
+"GetRoleCredentialsResponse": {"type":"structure","members":{"credentialsDetails":"CredentialsDetails"}},
+"Integer": {"type":"integer"},
+"InternalServerException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"ListRolesRequest": {"type":"structure","required":["tenantId"],"members":{"tenantId":"TenantId","maxResults":"Integer","nextToken":"Token"}},
+"ListRolesResponse": {"type":"structure","required":["roles"],"members":{"roles":"AccessDetailsList","nextToken":"String"}},
+"ProgrammaticAccessDetails": {"type":"structure","required":["accessKeyId","secretAccessKey","sessionToken","expiresAt"],"sensitive":true,"members":{"accessKeyId":"String","secretAccessKey":"String","sessionToken":"String","expiresAt":"Timestamp"}},
+"SessionName": {"type":"string"},
+"String": {"type":"string"},
+"TenantId": {"type":"string","min":3,"max":24},
+"ThrottlingException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"Timestamp": {"type":"timestamp"},
+"Token": {"type":"string"},
+"UnauthorizedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"ValidationException": {"type":"structure","required":["message"],"members":{"message":"String"}}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}

@@ -1,0 +1,27 @@
+{
+"title": null,
+"commands": {
+"list": [{},null],
+"get": [{"varname":["InputShape",false],"--sso-session":["InputShape",false],"--services":["InputShape",false]},null],
+"set": [{"varname":["InputShape",false],"value":["InputShape",false],"--sso-session":["InputShape",false],"--services":["InputShape",false]},null],
+"add-model": [{"--service-model":["InputShape",true],"--service-name":["InputShape",false]},null],
+"import": [{"--csv":["InputShape",true],"--skip-invalid":["InputShape",false],"--profile-prefix":["InputShape",false]},null],
+"list-profiles": [{},null],
+"sso": [{"--no-browser":["InputShape",false],"--use-device-code":["InputShape",false],"--redirect-port":["InputShape",false]},null],
+"sso-session": [{},null],
+"mfa-login": [{"--update-profile":["InputShape",false],"--duration-seconds":["InputShape",false],"--serial-number":["InputShape",false]},null],
+"export-credentials": [{"--format":["InputShape",false]},null],
+"agent-toolkit": [{"--yes":["InputShape",false],"--no-auto-update":["InputShape",false]},null],
+"wizard": [{},null]
+},
+"shapes": {
+
+},
+"changes": [
+ "+ agent-toolkit",
+ "get +--services +--sso-session",
+ "set +--services +--sso-session",
+ "sso +--redirect-port"
+],
+"recent": []
+}

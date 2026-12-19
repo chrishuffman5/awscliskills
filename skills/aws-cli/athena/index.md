@@ -11,6 +11,7 @@
 | `start-query-execution` | Query | Start a SQL query execution |
 | `stop-query-execution` | Query | Stop (cancel) a running query |
 | `get-query-execution` | Query | Get details about a query execution |
+| `get-query-result-stream` | Query | [Read managed DuckDB results as Arrow](duckdb.md) |
 | `get-query-results` | Query | Get results from a completed query |
 | `batch-get-query-execution` | Query | Get details about multiple query executions |
 | `list-query-executions` | Query | List query execution IDs |

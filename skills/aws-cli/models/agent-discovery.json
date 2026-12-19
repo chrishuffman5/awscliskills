@@ -1,0 +1,47 @@
+{
+"title": "Agent Discovery",
+"commands": {
+"search-public-records": [{"--search-query":["searchQuery",false],"--filters":["SearchFilterExpression",false],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"SearchPublicRecordsResponse"]
+},
+"shapes": {
+"ArdErrorCode": {"type":"string","enum":["INVALID_ARGUMENT","UNAUTHENTICATED","NOT_FOUND","RATE_LIMIT_EXCEEDED","INTERNAL_ERROR"]},
+"DescriptorEntry": {"type":"structure","members":{"data":"descriptorData","version":"descriptorTypeVersion","source":"DescriptorSource","additionalData":"DescriptorMap"}},
+"DescriptorMap": {"type":"map","min":0,"max":32,"key":"descriptorSlotKey","value":"DescriptorEntry"},
+"DescriptorSource": {"type":"structure","members":{"fromUrl":"DescriptorSourceUrl"}},
+"DescriptorSourceUrl": {"type":"structure","required":["url"],"members":{"url":"url"}},
+"DomainName": {"type":"string","min":1,"max":253},
+"Identifier": {"type":"structure","union":true,"members":{"domain":"DomainName","uri":"identifierUri"}},
+"InternalServerException": {"type":"structure","members":{"message":"errorMessage","errorCode":"ArdErrorCode"}},
+"ProvenanceLink": {"type":"structure","required":["relation","sourceId"],"members":{"relation":"ProvenanceRelation","sourceId":"trustUri"}},
+"ProvenanceLinkList": {"type":"list","min":0,"max":20,"member":"ProvenanceLink"},
+"ProvenanceRelation": {"type":"string","enum":["publishedFrom","discoveredFrom","federatedFrom"]},
+"PublicRecord": {"type":"structure","required":["identifier","displayName","recordType"],"members":{"identifier":"Identifier","displayName":"displayName","description":"description","recordType":"RecordType","domain":"DomainName","descriptors":"DescriptorMap","trustManifests":"TrustManifestList","recordVersion":"recordVersion","createdAt":"Timestamp","updatedAt":"Timestamp"}},
+"PublicRecordList": {"type":"list","member":"PublicRecord"},
+"RecordType": {"type":"string","enum":["AGENT","TOOL","SKILL","CUSTOM","GATEWAY","WEB_BOT"]},
+"SearchFilterExpression": {"type":"structure","members":{}},
+"SearchPublicRecordsRequest": {"type":"structure","members":{"searchQuery":"searchQuery","filters":"SearchFilterExpression","maxResults":"maxResults","nextToken":"nextToken"}},
+"SearchPublicRecordsResponse": {"type":"structure","required":["records"],"members":{"records":"PublicRecordList","nextToken":"nextToken"}},
+"ThrottlingException": {"type":"structure","members":{"message":"errorMessage","errorCode":"ArdErrorCode"}},
+"Timestamp": {"type":"timestamp"},
+"TrustManifest": {"type":"structure","required":["contributor"],"members":{"contributor":"trustUri","provenance":"ProvenanceLinkList"}},
+"TrustManifestList": {"type":"list","min":0,"max":10,"member":"TrustManifest"},
+"ValidationException": {"type":"structure","members":{"message":"errorMessage","errorCode":"ArdErrorCode"}},
+"description": {"type":"string","min":0,"max":4096},
+"descriptorData": {"type":"string","min":0,"max":131072},
+"descriptorSlotKey": {"type":"string","min":1,"max":64},
+"descriptorTypeVersion": {"type":"string","min":1,"max":64},
+"displayName": {"type":"string","min":1,"max":255},
+"errorMessage": {"type":"string"},
+"identifierUri": {"type":"string","min":1,"max":2048},
+"maxResults": {"type":"integer","min":1,"max":100},
+"nextToken": {"type":"string","min":1,"max":2048},
+"recordVersion": {"type":"string","min":1,"max":128},
+"searchQuery": {"type":"string","min":0,"max":1024},
+"trustUri": {"type":"string","min":1,"max":2048},
+"url": {"type":"string","min":1,"max":2048}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}

@@ -1,0 +1,54 @@
+{
+"title": "IAM Toolbox",
+"commands": {
+"get-request-authorization-details": [{"--authorization-id":["AuthorizationId",true],"--starting-token":["PageArgument",false],"--max-items":["PageArgument",false]},"GetRequestAuthorizationDetailsOutput"],
+"get-request-authorization-policy": [{"--authorization-id":["AuthorizationId",true],"--policy-uri":["PolicyUri",true]},"GetRequestAuthorizationPolicyOutput"],
+"test-request-authorization-policies": [{"--authorization-id":["AuthorizationId",true],"--policy-overrides":["PolicyOverrideList",true]},"TestRequestAuthorizationPoliciesOutput"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"AttachedTo": {"type":"structure","members":{"arn":"AttachedToArnString"}},
+"AttachedToArnString": {"type":"string"},
+"AttachedToList": {"type":"list","member":"AttachedTo"},
+"AuthorizationContext": {"type":"map","key":"String","value":"Document"},
+"AuthorizationId": {"type":"string","min":0,"max":256},
+"Boolean": {"type":"boolean"},
+"Check": {"type":"structure","required":["checkType","evaluatedEffect"],"members":{"checkType":"CheckType","evaluatedEffect":"CheckEffect","targetArn":"String","relevantPolicyTypes":"PolicyTypeList","matchedPolicies":"MatchedPolicyList"}},
+"CheckEffect": {"type":"string","enum":["ALLOW","NO_IMPACT","IMPLICIT_DENY","EXPLICIT_DENY"]},
+"CheckList": {"type":"list","member":"Check"},
+"CheckType": {"type":"string","enum":["SERVICE_CONTROL_POLICY","RESOURCE_CONTROL_POLICY","VPC_ENDPOINT","RESOURCE","PRINCIPAL","PERMISSIONS_BOUNDARY","SESSION"]},
+"Document": {"type":"structure","members":{}},
+"EvaluatedEffect": {"type":"string","enum":["ALLOW","EXPLICIT_DENY","IMPLICIT_DENY"]},
+"Evaluation": {"type":"structure","required":["action","resource"],"members":{"action":"String","resource":"String","context":"AuthorizationContext","evaluatedEffect":"EvaluatedEffect","matchedPolicies":"MatchedPolicyList","checks":"CheckList"}},
+"Evaluations": {"type":"list","member":"Evaluation"},
+"GetRequestAuthorizationDetailsInput": {"type":"structure","required":["authorizationId"],"members":{"authorizationId":"AuthorizationId","nextToken":"String"}},
+"GetRequestAuthorizationDetailsOutput": {"type":"structure","required":["requestContext","evaluations","policies"],"members":{"requestContext":"AuthorizationContext","evaluations":"Evaluations","policies":"PolicyInfoList","nextToken":"String"}},
+"GetRequestAuthorizationPolicyInput": {"type":"structure","required":["authorizationId","policyUri"],"members":{"authorizationId":"AuthorizationId","policyUri":"PolicyUri"}},
+"GetRequestAuthorizationPolicyOutput": {"type":"structure","required":["policyDocument"],"members":{"policyDocument":"Document"}},
+"InternalServerException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"MatchedPolicy": {"type":"structure","required":["uri"],"members":{"uri":"String","matchedStatements":"MatchedStatementList"}},
+"MatchedPolicyList": {"type":"list","member":"MatchedPolicy"},
+"MatchedStatement": {"type":"structure","members":{"sid":"String","evaluatedEffect":"StatementEffect"}},
+"MatchedStatementList": {"type":"list","member":"MatchedStatement"},
+"PolicyInfo": {"type":"structure","members":{"type":"PolicyType","inline":"Boolean","uri":"String","attachedTo":"AttachedToList","policySource":"PolicySource"}},
+"PolicyInfoList": {"type":"list","member":"PolicyInfo"},
+"PolicyOverride": {"type":"structure","required":["policyUri","policyDocument"],"members":{"policyUri":"PolicyUri","policyDocument":"Document"}},
+"PolicyOverrideList": {"type":"list","min":1,"max":10,"member":"PolicyOverride"},
+"PolicySource": {"type":"map","key":"String","value":"String"},
+"PolicyType": {"type":"string","enum":["IDENTITY_BASED_POLICY","RESOURCE_BASED_POLICY","PERMISSIONS_BOUNDARY","SESSION_POLICY","SERVICE_CONTROL_POLICY","RESOURCE_CONTROL_POLICY","VPC_ENDPOINT_POLICY"]},
+"PolicyTypeList": {"type":"list","member":"PolicyType"},
+"PolicyUri": {"type":"string","min":1,"max":2048},
+"ResourceNotFoundException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"StatementEffect": {"type":"string","enum":["ALLOW","DENY"]},
+"String": {"type":"string"},
+"TestRequestAuthorizationPoliciesInput": {"type":"structure","required":["authorizationId","policyOverrides"],"members":{"authorizationId":"AuthorizationId","policyOverrides":"PolicyOverrideList"}},
+"TestRequestAuthorizationPoliciesOutput": {"type":"structure","required":["requestContext","evaluations"],"members":{"requestContext":"AuthorizationContext","evaluations":"Evaluations"}},
+"ValidationException": {"type":"structure","required":["message"],"members":{"message":"String"}}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": [
+ "+ test-request-authorization-policies"
+]
+}

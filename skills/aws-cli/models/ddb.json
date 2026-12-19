@@ -1,0 +1,12 @@
+{
+"title": null,
+"commands": {
+"select": [{"table_name":["InputShape",false],"--index-name":["InputShape",false],"--projection":[null,false],"--filter":[null,false],"--key-condition":[null,false],"--attributes":["InputShape",false],"--consistent-read":["InputShape",false],"--no-consistent-read":["InputShape",false],"--return-consumed-capacity":["InputShape",false],"--no-return-consumed-capacity":["InputShape",false],"--starting-token":["InputShape",false],"--max-items":["InputShape",false],"--page-size":["InputShape",false]},null],
+"put": [{"table_name":["InputShape",false],"items":["InputShape",false],"--condition":[null,false]},null]
+},
+"shapes": {
+
+},
+"changes": [],
+"recent": []
+}

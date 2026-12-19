@@ -7,7 +7,15 @@ description: "Athena via AWS CLI v2 (`aws athena`). Query execution, workgroups,
 
 ## Overview
 
-Complete reference for `aws athena` subcommands in AWS CLI v2. Covers interactive SQL query execution, named queries and prepared statements, workgroup management, data catalog federation, notebook sessions and calculations, capacity reservations, and engine versioning.
+Workflow guide for `aws athena` subcommands in AWS CLI v2. Covers interactive SQL query execution, named queries and prepared statements, workgroup management, data catalog federation, notebook sessions and calculations, capacity reservations, and engine versioning.
+
+## Recent feature notes
+
+For a verified CLI walkthrough covering DuckDB engine selection, per-query override, workgroup choice, and result retrieval, see [`duckdb.md`](duckdb.md).
+
+- **Managed query results (2025):** Workgroups can store query results under Athena-managed storage, removing the requirement to configure an S3 output bucket. Configure using the workgroup API/CLI structure; review the workgroup's result configuration before assuming an `OutputLocation` is needed. See [managed query results](https://docs.aws.amazon.com/athena/latest/ug/managed-results.html).
+- **DuckDB engine (preview, 2026-12):** Athena can execute DuckDB SQL. This is a distinct engine/dialect; consult `list-engine-versions` and current workgroup engine controls rather than assuming Athena engine 3 syntax. AWS documents DuckDB-backed Athena as preview. See [Use DuckDB](https://docs.aws.amazon.com/athena/latest/ug/duckdb.html) and [release notes](https://docs.aws.amazon.com/athena/latest/ug/release-notes.html).
+- **Workgroup configuration:** Recent API shapes include managed logging, customer content encryption for Spark, identity-center execution roles, S3 Access Grants for query results, and minimum encryption controls. These nested structures are easiest to provide via `--configuration file://...` / `--configuration-updates file://...`; verify the installed CLI model with `aws athena update-work-group help` because service models evolve.
 
 ## Quick Reference — Common Workflows
 
@@ -72,7 +80,7 @@ See [`index.md`](index.md) for the quick reference table and global options.
 
 | Group | File | Commands |
 |-------|------|----------|
-| Queries | [`queries.md`](queries.md) | start-query-execution, stop-query-execution, get-query-execution, get-query-results, batch-get-query-execution, list-query-executions, get-query-runtime-statistics |
+| Queries | [`queries.md`](queries.md) | start-query-execution, stop-query-execution, get-query-execution, get-query-results, get-query-result-stream, batch-get-query-execution, list-query-executions, get-query-runtime-statistics |
 | Named Queries | [`named-queries.md`](named-queries.md) | create-named-query, delete-named-query, get-named-query, batch-get-named-query, list-named-queries |
 | Prepared Statements | [`prepared-statements.md`](prepared-statements.md) | create-prepared-statement, delete-prepared-statement, get-prepared-statement, update-prepared-statement, list-prepared-statements |
 | Workgroups | [`workgroups.md`](workgroups.md) | create-work-group, delete-work-group, get-work-group, update-work-group, list-work-groups |

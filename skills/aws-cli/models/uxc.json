@@ -1,0 +1,34 @@
+{
+"title": "AWS User Experience Customization",
+"commands": {
+"get-account-customizations": [{},"GetAccountCustomizationsOutput"],
+"list-services": [{"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"ListServicesOutput"],
+"update-account-customizations": [{"--account-color":["AccountColor",false],"--visible-services":["ServiceList",false],"--visible-regions":["RegionsList",false]},"UpdateAccountCustomizationsOutput"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"AccountColor": {"type":"string","enum":["none","pink","purple","darkBlue","lightBlue","teal","green","yellow","orange","red"]},
+"GetAccountCustomizationsInput": {"type":"structure","members":{}},
+"GetAccountCustomizationsOutput": {"type":"structure","members":{"accountColor":"AccountColor","visibleServices":"ServiceList","visibleRegions":"RegionsList"}},
+"InternalServerException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"ListServicesInput": {"type":"structure","members":{"nextToken":"NextToken","maxResults":"MaxResults"}},
+"ListServicesOutput": {"type":"structure","members":{"nextToken":"NextToken","services":"ServiceList"}},
+"MaxResults": {"type":"integer","min":1,"max":1000},
+"NextToken": {"type":"string","min":32,"max":512},
+"Region": {"type":"string"},
+"RegionsList": {"type":"list","min":0,"max":100,"member":"Region"},
+"Service": {"type":"string","min":1,"max":64},
+"ServiceList": {"type":"list","min":0,"max":500,"member":"Service"},
+"String": {"type":"string"},
+"ThrottlingException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"UpdateAccountCustomizationsInput": {"type":"structure","members":{"accountColor":"AccountColor","visibleServices":"ServiceList","visibleRegions":"RegionsList"}},
+"UpdateAccountCustomizationsOutput": {"type":"structure","members":{"accountColor":"AccountColor","visibleServices":"ServiceList","visibleRegions":"RegionsList"}},
+"ValidationException": {"type":"structure","required":["message"],"members":{"message":"String","fieldList":"ValidationExceptionFieldList"}},
+"ValidationExceptionField": {"type":"structure","required":["path","message"],"members":{"path":"String","message":"String"}},
+"ValidationExceptionFieldList": {"type":"list","member":"ValidationExceptionField"}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}

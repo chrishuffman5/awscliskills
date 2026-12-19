@@ -1,0 +1,33 @@
+{
+"title": "Inspector Scan",
+"commands": {
+"scan-sbom": [{"--sbom":["Sbom",true],"--output-format":["OutputFormat",false],"--truncated":["Truncated",false],"--no-truncated":["Truncated",false],"--scan-duplicates":["ScanDuplicates",false],"--no-scan-duplicates":["ScanDuplicates",false],"--use-vendor-advisories":["UseVendorAdvisories",false],"--no-use-vendor-advisories":["UseVendorAdvisories",false]},"ScanSbomResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"Integer": {"type":"integer"},
+"InternalServerException": {"type":"structure","required":["message","reason"],"members":{"message":"String","reason":"InternalServerExceptionReason","retryAfterSeconds":"Integer"}},
+"InternalServerExceptionReason": {"type":"string","enum":["FAILED_TO_GENERATE_SBOM","OTHER"]},
+"OutputFormat": {"type":"string","enum":["CYCLONE_DX_1_5","INSPECTOR","INSPECTOR_ALT"]},
+"Sbom": {"type":"structure","members":{}},
+"ScanDuplicates": {"type":"boolean"},
+"ScanSbomRequest": {"type":"structure","required":["sbom"],"members":{"sbom":"Sbom","outputFormat":"OutputFormat","truncated":"Truncated","scanDuplicates":"ScanDuplicates","useVendorAdvisories":"UseVendorAdvisories"}},
+"ScanSbomResponse": {"type":"structure","members":{"sbom":"Sbom"}},
+"String": {"type":"string"},
+"ThrottlingException": {"type":"structure","required":["message"],"members":{"message":"String","retryAfterSeconds":"Integer"}},
+"Truncated": {"type":"boolean"},
+"UseVendorAdvisories": {"type":"boolean"},
+"ValidationException": {"type":"structure","required":["message","reason"],"members":{"message":"String","reason":"ValidationExceptionReason","fields":"ValidationExceptionFields"}},
+"ValidationExceptionField": {"type":"structure","required":["name","message"],"members":{"name":"String","message":"String"}},
+"ValidationExceptionFields": {"type":"list","member":"ValidationExceptionField"},
+"ValidationExceptionReason": {"type":"string","enum":["UNKNOWN_OPERATION","CANNOT_PARSE","FIELD_VALIDATION_FAILED","UNSUPPORTED_SBOM_TYPE","OTHER"]}
+},
+"changes": [
+ "scan-sbom +--no-scan-duplicates +--no-truncated +--no-use-vendor-advisories +--scan-duplicates +--truncated +--use-vendor-advisories",
+ "shape ScanSbomRequest +scanDuplicates +truncated +useVendorAdvisories"
+],
+"recent": [
+ "scan-sbom +--no-scan-duplicates +--no-truncated +--no-use-vendor-advisories +--scan-duplicates +--truncated +--use-vendor-advisories",
+ "shape ScanSbomRequest +scanDuplicates +truncated +useVendorAdvisories"
+]
+}

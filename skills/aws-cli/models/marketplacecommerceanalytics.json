@@ -1,0 +1,28 @@
+{
+"title": "AWS Marketplace Commerce Analytics",
+"commands": {
+"generate-data-set": [{"--data-set-type":["DataSetType",true],"--data-set-publication-date":["DataSetPublicationDate",true],"--role-name-arn":["RoleNameArn",true],"--destination-s3-bucket-name":["DestinationS3BucketName",true],"--destination-s3-prefix":["DestinationS3Prefix",false],"--sns-topic-arn":["SnsTopicArn",true],"--customer-defined-values":["CustomerDefinedValues",false]},"GenerateDataSetResult"]
+},
+"shapes": {
+"CustomerDefinedValues": {"type":"map","min":1,"max":5,"key":"OptionalKey","value":"OptionalValue"},
+"DataSetPublicationDate": {"type":"timestamp"},
+"DataSetRequestId": {"type":"string"},
+"DataSetType": {"type":"string","enum":["customer_subscriber_hourly_monthly_subscriptions","customer_subscriber_annual_subscriptions","daily_business_usage_by_instance_type","daily_business_fees","daily_business_free_trial_conversions","daily_business_new_instances","daily_business_new_product_subscribers","daily_business_canceled_product_subscribers","monthly_revenue_billing_and_revenue_data","monthly_revenue_annual_subscriptions","monthly_revenue_field_demonstration_usage","monthly_revenue_flexible_payment_schedule","disbursed_amount_by_product","disbursed_amount_by_product_with_uncollected_funds","disbursed_amount_by_instance_hours","disbursed_amount_by_customer_geo","disbursed_amount_by_age_of_uncollected_funds","disbursed_amount_by_age_of_disbursed_funds","disbursed_amount_by_age_of_past_due_funds","disbursed_amount_by_uncollected_funds_breakdown","customer_profile_by_industry","customer_profile_by_revenue","customer_profile_by_geography","sales_compensation_billed_revenue","us_sales_and_use_tax_records"],"min":1,"max":255},
+"DestinationS3BucketName": {"type":"string","min":1,"max":63},
+"DestinationS3Prefix": {"type":"string"},
+"ExceptionMessage": {"type":"string"},
+"FromDate": {"type":"timestamp"},
+"GenerateDataSetRequest": {"type":"structure","required":["dataSetType","dataSetPublicationDate","roleNameArn","destinationS3BucketName","snsTopicArn"],"members":{"dataSetType":"DataSetType","dataSetPublicationDate":"DataSetPublicationDate","roleNameArn":"RoleNameArn","destinationS3BucketName":"DestinationS3BucketName","destinationS3Prefix":"DestinationS3Prefix","snsTopicArn":"SnsTopicArn","customerDefinedValues":"CustomerDefinedValues"}},
+"GenerateDataSetResult": {"type":"structure","members":{"dataSetRequestId":"DataSetRequestId"}},
+"MarketplaceCommerceAnalyticsException": {"type":"structure","members":{"message":"ExceptionMessage"}},
+"OptionalKey": {"type":"string","min":1,"max":255},
+"OptionalValue": {"type":"string","min":1,"max":255},
+"RoleNameArn": {"type":"string","min":1,"max":2048},
+"SnsTopicArn": {"type":"string","min":1,"max":256},
+"StartSupportDataExportRequest": {"type":"structure","required":["dataSetType","fromDate","roleNameArn","destinationS3BucketName","snsTopicArn"],"members":{"dataSetType":"SupportDataSetType","fromDate":"FromDate","roleNameArn":"RoleNameArn","destinationS3BucketName":"DestinationS3BucketName","destinationS3Prefix":"DestinationS3Prefix","snsTopicArn":"SnsTopicArn","customerDefinedValues":"CustomerDefinedValues"}},
+"StartSupportDataExportResult": {"type":"structure","members":{"dataSetRequestId":"DataSetRequestId"}},
+"SupportDataSetType": {"type":"string","enum":["customer_support_contacts_data","test_customer_support_contacts_data"],"min":1,"max":255}
+},
+"changes": [],
+"recent": []
+}

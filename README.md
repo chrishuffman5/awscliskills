@@ -1,8 +1,14 @@
 # AWS CLI Skills for Claude Code
 
-An installable [Claude Code](https://claude.ai/code) plugin providing comprehensive AWS CLI v2 command references — flags, types, defaults, and JSON output schemas — for 190 AWS services, sourced from official AWS documentation.
+This plugin combines 190 curated AWS guides with an offline [AWS CLI 2.44.5 catalog](skills/aws-cli/catalog.md).
+The catalog covers 463 top-level entries, including utilities, and 21,239 leaf commands.
+Use the [lifecycle guide](skills/aws-cli/lifecycle.md) for required arguments, nested fields, version comparisons and verification.
 
-A lean **router skill** carries the CLI conventions and routes to one **sub-skill per service**, so Claude loads only the service you ask about instead of a 190-service catalog.
+```sh
+python skills/aws-cli/scripts/lookup.py athena --recent
+python skills/aws-cli/scripts/lookup.py athena start-query-execution
+python skills/aws-cli/scripts/lookup.py context --find agent-context
+```
 
 ## Installation
 
@@ -32,7 +38,7 @@ Claude Code also loads skills from a `skills/` directory in your project root. C
 cp -r /path/to/awscliskills/skills/aws-cli skills/
 ```
 
-That's it — one directory gives you all 190 services. Or track it with git subtree so it stays synced with updates:
+That's it — one directory gives you the guides and command catalog. Or track it with git subtree so it stays synced with updates:
 
 ```bash
 git subtree add --prefix=skills/aws-cli https://github.com/chrishuffman5/awscliskills.git main --squash
@@ -283,7 +289,7 @@ skills/aws-cli/
 **SKILL.md (router)** contains:
 - YAML frontmatter with `name` and `description` (used by Claude Code for skill matching)
 - General CLI conventions (output formats, `--query`, pagination, waiters, ARNs, env vars)
-- A routing protocol: derive `<service>/SKILL.md` from the `aws` command, or consult `service-index.md`
+- A routing protocol: use `catalog.md` for CLI names and `service-index.md` for curated workflows
 
 **\<service\>/SKILL.md** contains:
 - YAML frontmatter (`name: aws-<service>`, `description`)

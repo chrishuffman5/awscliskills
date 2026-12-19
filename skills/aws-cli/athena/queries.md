@@ -13,6 +13,8 @@ aws athena start-query-execution \
     [--result-configuration <value>] \
     [--work-group <value>] \
     [--execution-parameters <value>] \
+    [--engine-version <value>] \
+    [--engine-configuration <value>] \
     [--result-reuse-configuration <value>] \
     [--cli-input-json | --cli-input-yaml] \
     [--generate-cli-skeleton <value>]
@@ -28,6 +30,8 @@ aws athena start-query-execution \
 | `--result-configuration` | No | structure | -- | Results location. Shorthand: `OutputLocation=s3://...,EncryptionConfiguration={EncryptionOption=SSE_S3\|SSE_KMS\|CSE_KMS,KmsKey=string},ExpectedBucketOwner=string,AclConfiguration={S3AclOption=BUCKET_OWNER_FULL_CONTROL}` |
 | `--work-group` | No | string | `primary` | Workgroup to run in |
 | `--execution-parameters` | No | list(string) | -- | Parameters for parameterized queries |
+| `--engine-version` | No | string | Workgroup engine | [Per-query DuckDB override](duckdb.md), case-sensitive |
+| `--engine-configuration` | No | structure | -- | Engine properties. Check override restrictions before combining settings. |
 | `--result-reuse-configuration` | No | structure | -- | Reuse config. Shorthand: `ResultReuseByAgeConfiguration={Enabled=boolean,MaxAgeInMinutes=integer}` |
 
 **Output Schema:**

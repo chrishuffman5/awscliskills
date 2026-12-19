@@ -1,0 +1,48 @@
+{
+"title": "Amazon SimpleDB v2",
+"commands": {
+"get-export": [{"--export-arn":["ExportArn",true]},"GetExportResponse"],
+"list-exports": [{"--domain-name":["DomainName",false],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"ListExportsResponse"],
+"start-domain-export": [{"--client-token":["IdempotencyToken",false],"--domain-name":["DomainName",true],"--s3-bucket":["S3BucketName",true],"--s3-key-prefix":["S3KeyPrefix",false],"--s3-sse-algorithm":["S3SseAlgorithm",false],"--s3-sse-kms-key-id":["S3SseKmsKeyId",false],"--s3-bucket-owner":["AwsAccountId",false]},"StartDomainExportResponse"],
+"wait export-succeeded": [{"--export-arn":["ExportArn",true]},"GetExportResponse"]
+},
+"shapes": {
+"AwsAccountId": {"type":"string"},
+"ConflictException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"DomainName": {"type":"string","min":1},
+"ExportArn": {"type":"string","min":20,"max":2048},
+"ExportDataCutoffTime": {"type":"timestamp"},
+"ExportManifestSummary": {"type":"string","min":1},
+"ExportStatus": {"type":"string","enum":["PENDING","IN_PROGRESS","SUCCEEDED","FAILED"]},
+"ExportSummaries": {"type":"list","min":0,"member":"ExportSummary"},
+"ExportSummary": {"type":"structure","required":["exportArn","exportStatus","requestedAt","domainName"],"members":{"exportArn":"ExportArn","exportStatus":"ExportStatus","requestedAt":"RequestedAt","domainName":"DomainName"}},
+"FailureCode": {"type":"string","min":1},
+"FailureMessage": {"type":"string","min":1},
+"GetExportRequest": {"type":"structure","required":["exportArn"],"members":{"exportArn":"ExportArn"}},
+"GetExportResponse": {"type":"structure","required":["exportArn","clientToken","exportStatus","domainName","requestedAt","s3Bucket"],"members":{"exportArn":"ExportArn","clientToken":"IdempotencyToken","exportStatus":"ExportStatus","domainName":"DomainName","requestedAt":"RequestedAt","s3Bucket":"S3BucketName","s3KeyPrefix":"S3KeyPrefix","s3SseAlgorithm":"S3SseAlgorithm","s3SseKmsKeyId":"S3SseKmsKeyId","s3BucketOwner":"AwsAccountId","failureCode":"FailureCode","failureMessage":"FailureMessage","exportManifest":"ExportManifestSummary","itemsCount":"ItemsCount","exportDataCutoffTime":"ExportDataCutoffTime"}},
+"IdempotencyToken": {"type":"string","min":1},
+"InvalidNextTokenException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"InvalidParameterCombinationException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"InvalidParameterValueException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"ItemsCount": {"type":"long","min":0},
+"ListExportsRequest": {"type":"structure","members":{"domainName":"DomainName","maxResults":"MaxResults","nextToken":"NextToken"}},
+"ListExportsResponse": {"type":"structure","required":["exportSummaries"],"members":{"exportSummaries":"ExportSummaries","nextToken":"NextToken"}},
+"MaxResults": {"type":"integer","min":1},
+"NextToken": {"type":"string","min":1,"max":2048},
+"NoSuchDomainException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"NoSuchExportException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"NumberExportsLimitExceeded": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"RequestedAt": {"type":"timestamp"},
+"S3BucketName": {"type":"string","min":3,"max":255},
+"S3KeyPrefix": {"type":"string","min":1,"max":850},
+"S3SseAlgorithm": {"type":"string","enum":["AES256","KMS"]},
+"S3SseKmsKeyId": {"type":"string","min":1,"max":2048},
+"StartDomainExportRequest": {"type":"structure","required":["domainName","s3Bucket"],"members":{"clientToken":"IdempotencyToken","domainName":"DomainName","s3Bucket":"S3BucketName","s3KeyPrefix":"S3KeyPrefix","s3SseAlgorithm":"S3SseAlgorithm","s3SseKmsKeyId":"S3SseKmsKeyId","s3BucketOwner":"AwsAccountId"}},
+"StartDomainExportResponse": {"type":"structure","required":["clientToken","exportArn","requestedAt"],"members":{"clientToken":"IdempotencyToken","exportArn":"ExportArn","requestedAt":"RequestedAt"}},
+"String": {"type":"string"}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}

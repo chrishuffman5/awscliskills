@@ -1,0 +1,46 @@
+{
+"title": "AWS Abuse Signal API",
+"commands": {
+"create-abuse-report": [{"--report":["ReportData",true],"--correlation-id":["CorrelationId",false],"--client-token":["ClientToken",false]},"CreateAbuseReportResponse"],
+"get-abuse-report-status": [{"--report-id":["ReportId",true]},"GetAbuseReportStatusResponse"],
+"list-abuse-report-statuses": [{"--correlation-id":["CorrelationId",false],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"ListAbuseReportStatusesResponse"],
+"wait report-processing": [{"--report-id":["ReportId",true]},"GetAbuseReportStatusResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"ClientToken": {"type":"string","min":1,"max":128},
+"ConflictException": {"type":"structure","required":["message"],"members":{"message":"String"}},
+"CorrelationId": {"type":"string","min":1,"max":256},
+"CreateAbuseReportRequest": {"type":"structure","required":["report"],"members":{"report":"ReportData","correlationId":"CorrelationId","clientToken":"ClientToken"}},
+"CreateAbuseReportResponse": {"type":"structure","required":["reportId"],"members":{"reportId":"ReportId","correlationId":"CorrelationId"}},
+"Document": {"type":"structure","members":{}},
+"GetAbuseReportStatusRequest": {"type":"structure","required":["reportId"],"members":{"reportId":"ReportId"}},
+"GetAbuseReportStatusResponse": {"type":"structure","required":["reportId","status","description","submittedAt"],"members":{"reportId":"ReportId","correlationId":"CorrelationId","status":"ReportSubmissionStatus","description":"String","reasonCode":"ReasonCode","submittedAt":"Timestamp","lastUpdatedAt":"Timestamp"}},
+"Integer": {"type":"integer"},
+"InternalServerException": {"type":"structure","required":["message"],"members":{"message":"String","retryAfterSeconds":"Integer"}},
+"ListAbuseReportStatusesRequest": {"type":"structure","members":{"correlationId":"CorrelationId","nextToken":"NextToken","maxResults":"ListAbuseReportStatusesRequestMaxResultsInteger"}},
+"ListAbuseReportStatusesRequestMaxResultsInteger": {"type":"integer","min":1,"max":50},
+"ListAbuseReportStatusesResponse": {"type":"structure","required":["reports"],"members":{"reports":"ReportStatusList","nextToken":"NextToken"}},
+"NextToken": {"type":"string","min":1,"max":1024},
+"ReasonCode": {"type":"string","enum":["ACTIONED","NOT_RESOLVABLE_TO_AWS","REVIEWED_NO_AWS_ACTION","CONTENT_DOWN_OR_INACCESSIBLE","NEED_MORE_INFORMATION"]},
+"ReportData": {"type":"structure","union":true,"sensitive":true,"members":{"xarf":"Document"}},
+"ReportId": {"type":"string","min":20,"max":64},
+"ReportStatusList": {"type":"list","min":0,"max":50,"member":"ReportStatusListItem"},
+"ReportStatusListItem": {"type":"structure","required":["reportId","status","description"],"members":{"reportId":"ReportId","correlationId":"CorrelationId","status":"ReportSubmissionStatus","description":"String","reasonCode":"ReasonCode"}},
+"ReportSubmissionStatus": {"type":"string","enum":["QUEUED","PROCESSING","COMPLETED"]},
+"ResourceNotFoundException": {"type":"structure","required":["message","resourceId"],"members":{"message":"String","resourceId":"String"}},
+"String": {"type":"string"},
+"SubmissionRequirement": {"type":"structure","required":["path","message"],"members":{"code":"String","path":"String","message":"String"}},
+"SubmissionRequirementException": {"type":"structure","required":["message"],"members":{"message":"String","unmetRequirements":"SubmissionRequirementList"}},
+"SubmissionRequirementList": {"type":"list","min":1,"max":50,"member":"SubmissionRequirement"},
+"ThrottlingException": {"type":"structure","required":["message"],"members":{"message":"String","serviceCode":"String","quotaCode":"String","retryAfterSeconds":"Integer"}},
+"Timestamp": {"type":"timestamp"},
+"ValidationException": {"type":"structure","required":["message"],"members":{"message":"String","fieldList":"ValidationExceptionFieldList"}},
+"ValidationExceptionField": {"type":"structure","required":["path","message"],"members":{"path":"String","message":"String"}},
+"ValidationExceptionFieldList": {"type":"list","member":"ValidationExceptionField"}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}

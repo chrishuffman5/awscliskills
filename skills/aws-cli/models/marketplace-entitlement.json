@@ -1,0 +1,34 @@
+{
+"title": "AWS Marketplace Entitlement Service",
+"commands": {
+"get-entitlements": [{"--product-code":["ProductCode",true],"--filter":["GetEntitlementFilters",false],"--starting-token":["PageArgument",false],"--page-size":["PageArgument",false],"--max-items":["PageArgument",false]},"GetEntitlementsResult"]
+},
+"shapes": {
+"Boolean": {"type":"boolean"},
+"Double": {"type":"double"},
+"Entitlement": {"type":"structure","members":{"ProductCode":"ProductCode","Dimension":"NonEmptyString","CustomerIdentifier":"NonEmptyString","CustomerAWSAccountId":"NonEmptyString","Value":"EntitlementValue","ExpirationDate":"Timestamp","LicenseArn":"String"}},
+"EntitlementList": {"type":"list","min":0,"member":"Entitlement"},
+"EntitlementValue": {"type":"structure","members":{"IntegerValue":"Integer","DoubleValue":"Double","BooleanValue":"Boolean","StringValue":"String"}},
+"ErrorMessage": {"type":"string"},
+"FilterValue": {"type":"string"},
+"FilterValueList": {"type":"list","min":1,"member":"FilterValue"},
+"GetEntitlementFilterName": {"type":"string","enum":["CUSTOMER_IDENTIFIER","DIMENSION","CUSTOMER_AWS_ACCOUNT_ID","LICENSE_ARN"]},
+"GetEntitlementFilters": {"type":"map","key":"GetEntitlementFilterName","value":"FilterValueList"},
+"GetEntitlementsRequest": {"type":"structure","required":["ProductCode"],"members":{"ProductCode":"ProductCode","Filter":"GetEntitlementFilters","NextToken":"NonEmptyString","MaxResults":"PageSizeInteger"}},
+"GetEntitlementsResult": {"type":"structure","members":{"Entitlements":"EntitlementList","NextToken":"NonEmptyString"}},
+"Integer": {"type":"integer"},
+"InternalServiceErrorException": {"type":"structure","members":{"message":"ErrorMessage"}},
+"InvalidParameterException": {"type":"structure","members":{"message":"ErrorMessage"}},
+"NonEmptyString": {"type":"string"},
+"PageSizeInteger": {"type":"integer","min":1,"max":25},
+"ProductCode": {"type":"string","min":1,"max":255},
+"String": {"type":"string"},
+"ThrottlingException": {"type":"structure","members":{"message":"ErrorMessage"}},
+"Timestamp": {"type":"timestamp"}
+},
+"changes": [
+ "shape Entitlement +LicenseArn",
+ "shape GetEntitlementFilterName enum +LICENSE_ARN"
+],
+"recent": []
+}

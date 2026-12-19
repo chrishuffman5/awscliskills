@@ -1,0 +1,35 @@
+{
+"title": "Amazon Kinesis Video Signaling Channels",
+"commands": {
+"get-ice-server-config": [{"--channel-arn":["ResourceARN",true],"--client-id":["ClientId",false],"--service":["Service",false],"--username":["Username",false]},"GetIceServerConfigResponse"],
+"send-alexa-offer-to-master": [{"--channel-arn":["ResourceARN",true],"--sender-client-id":["ClientId",true],"--message-payload":["MessagePayload",true]},"SendAlexaOfferToMasterResponse"]
+},
+"shapes": {
+"Answer": {"type":"string","min":1,"max":10000},
+"ClientId": {"type":"string","min":1,"max":256},
+"ClientLimitExceededException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"ErrorMessage": {"type":"string"},
+"GetIceServerConfigRequest": {"type":"structure","required":["ChannelARN"],"members":{"ChannelARN":"ResourceARN","ClientId":"ClientId","Service":"Service","Username":"Username"}},
+"GetIceServerConfigResponse": {"type":"structure","members":{"IceServerList":"IceServerList"}},
+"IceServer": {"type":"structure","members":{"Uris":"Uris","Username":"Username","Password":"Password","Ttl":"Ttl"}},
+"IceServerList": {"type":"list","member":"IceServer"},
+"InvalidArgumentException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"InvalidClientException": {"type":"structure","members":{"message":"errorMessage"}},
+"MessagePayload": {"type":"string","min":1,"max":10000},
+"NotAuthorizedException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"Password": {"type":"string","min":1,"max":256},
+"ResourceARN": {"type":"string","min":1,"max":1024},
+"ResourceNotFoundException": {"type":"structure","members":{"Message":"ErrorMessage"}},
+"SendAlexaOfferToMasterRequest": {"type":"structure","required":["ChannelARN","SenderClientId","MessagePayload"],"members":{"ChannelARN":"ResourceARN","SenderClientId":"ClientId","MessagePayload":"MessagePayload"}},
+"SendAlexaOfferToMasterResponse": {"type":"structure","members":{"Answer":"Answer"}},
+"Service": {"type":"string","enum":["TURN"]},
+"SessionExpiredException": {"type":"structure","members":{"message":"errorMessage"}},
+"Ttl": {"type":"integer","min":30,"max":86400},
+"Uri": {"type":"string","min":1,"max":256},
+"Uris": {"type":"list","member":"Uri"},
+"Username": {"type":"string","min":1,"max":256},
+"errorMessage": {"type":"string"}
+},
+"changes": [],
+"recent": []
+}

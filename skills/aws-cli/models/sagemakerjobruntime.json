@@ -1,0 +1,40 @@
+{
+"title": "Sagemaker Job Runtime Service",
+"commands": {
+"complete-rollout": [{"--job-arn":["JobArn",true],"--trajectory-id":["TrajectoryId",true],"--status":["CompletionStatus",false],"--client-token":["String",false]},"CompleteRolloutResponse"],
+"sample": [{"--job-arn":["JobArn",true],"--trajectory-id":["TrajectoryId",true],"--body":["InferenceRequestBody",true],"outfile":["StreamingOutputArgument",true]},"SampleResponse"],
+"sample-with-response-stream": [{"--job-arn":["JobArn",true],"--trajectory-id":["TrajectoryId",true],"--body":["InferenceRequestBody",true],"outfile":["StreamingOutputArgument",true]},"SampleWithResponseStreamResponse"],
+"update-reward": [{"--job-arn":["JobArn",true],"--trajectory-id":["TrajectoryId",true],"--rewards":["DoubleList",true],"--client-token":["String",false]},"UpdateRewardResponse"]
+},
+"shapes": {
+"AccessDeniedException": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}},
+"CompleteRolloutRequest": {"type":"structure","required":["JobArn","TrajectoryId"],"members":{"JobArn":"JobArn","TrajectoryId":"TrajectoryId","Status":"CompletionStatus","ClientToken":"String"}},
+"CompleteRolloutResponse": {"type":"structure","members":{}},
+"CompletionStatus": {"type":"string","enum":["ready","failed"]},
+"ConflictException": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}},
+"Double": {"type":"double"},
+"DoubleList": {"type":"list","member":"Double"},
+"FailureReason": {"type":"string","min":0,"max":1024},
+"InferenceRequestBody": {"type":"blob","sensitive":true},
+"InferenceResponseBody": {"type":"blob","sensitive":true},
+"InternalServiceError": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}},
+"JobArn": {"type":"string","min":1,"max":256},
+"ResourceNotFoundException": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}},
+"ResponseStream": {"type":"blob","sensitive":true,"streaming":true},
+"SampleRequest": {"type":"structure","required":["JobArn","TrajectoryId","Body"],"members":{"JobArn":"JobArn","TrajectoryId":"TrajectoryId","Body":"InferenceRequestBody"}},
+"SampleResponse": {"type":"structure","required":["Body"],"members":{"ContentType":"String","Body":"InferenceResponseBody"}},
+"SampleWithResponseStreamRequest": {"type":"structure","required":["JobArn","TrajectoryId","Body"],"members":{"JobArn":"JobArn","TrajectoryId":"TrajectoryId","Body":"InferenceRequestBody"}},
+"SampleWithResponseStreamResponse": {"type":"structure","required":["Body"],"members":{"ContentType":"String","Body":"ResponseStream"}},
+"ServiceQuotaExceededException": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}},
+"String": {"type":"string"},
+"ThrottlingException": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}},
+"TrajectoryId": {"type":"string","min":1,"max":256},
+"UpdateRewardRequest": {"type":"structure","required":["JobArn","TrajectoryId","Rewards"],"members":{"JobArn":"JobArn","TrajectoryId":"TrajectoryId","Rewards":"DoubleList","ClientToken":"String"}},
+"UpdateRewardResponse": {"type":"structure","members":{}},
+"ValidationException": {"type":"structure","required":["Message"],"members":{"Message":"FailureReason"}}
+},
+"changes": [
+ "New group. List commands for its full surface."
+],
+"recent": []
+}
